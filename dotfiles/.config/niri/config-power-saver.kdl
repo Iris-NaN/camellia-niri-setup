@@ -108,7 +108,7 @@ window-rule {
 }
 
 // 未聚焦窗口轻微淡出，焦点更明确。放在应用专属规则之前，
-// 这样 firefox/code/zed 等自己的 opacity 仍然优先。
+// 这样 code/zed 等自己的 opacity 仍然优先。
 window-rule {
     match is-active=false
     opacity 1.0
@@ -141,6 +141,10 @@ window-rule {
 
 window-rule {
     match app-id=r#"^firefox"#
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
     // VS Code 在 Wayland 下可能报 "code"，也可能报桌面文件名 com.microsoft.VSCode
     match app-id=r#"(?i)^(code|com\.microsoft\.VSCode)$"#
     match app-id="dev.zed.Zed"
