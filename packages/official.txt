@@ -33,10 +33,7 @@ noto-fonts-emoji
 ttf-jetbrains-mono-nerd
 
 # File management
-thunar
-thunar-volman
-thunar-archive-plugin
-tumbler
+nautilus
 gvfs
 gvfs-mtp
 ark

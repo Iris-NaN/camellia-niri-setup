@@ -12,7 +12,7 @@ state, destructive uninstall steps, and machine-specific output names.
   and Polkit
 - Login: SDDM with the bundled SilentSDDM theme
 - Appearance: Layan Dark, Papirus Dark, Bibata cursor, Pywal dynamic colors
-- Files: Thunar, GVfs, Tumbler and Ark
+- Files: Nautilus, GVfs and Ark
 - Browser: Firefox Developer Edition with Simplified Chinese language pack
 - Input: Fcitx5 with Chinese addons
 - Basics: NetworkManager, PipeWire, Bluetooth, clipboard, brightness, media,

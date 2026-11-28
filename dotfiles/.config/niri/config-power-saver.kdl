@@ -127,7 +127,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="thunar"
+    match app-id=r#"^org\.gnome\.Nautilus$"#
     opacity 1.0
     background-effect {
         blur false

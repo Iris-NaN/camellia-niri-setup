@@ -11,7 +11,7 @@
 - 图形环境核心：Niri、Kanshi、Waybar、SwayNC、Fuzzel/Rofi、Kitty、门户组件和 Polkit
 - 登录管理：SDDM，以及项目内附带的 SilentSDDM 主题
 - 外观：Layan Dark、Papirus Dark、Bibata 光标和 Pywal 动态配色
-- 文件管理：Thunar、GVfs、Tumbler 和 Ark
+- 文件管理：Nautilus、GVfs 和 Ark
 - 浏览器：Firefox Developer Edition，以及简体中文语言包
 - 输入法：Fcitx5，以及中文输入相关组件
 - 基础组件：NetworkManager、PipeWire、蓝牙、剪贴板、亮度、媒体控制、截图、
