@@ -50,6 +50,7 @@ layout {
     focus-ring {
         width 3
         active-color "#dbe3c8"
+        active-gradient from="#dbe3c8" to="#D2CE4B" angle=45
         inactive-color "#D2CE4B"
     }
     border {
@@ -106,6 +107,13 @@ window-rule {
     open-floating false
 }
 
+// 未聚焦窗口轻微淡出，焦点更明确。放在应用专属规则之前，
+// 这样 firefox/code/zed 等自己的 opacity 仍然优先。
+window-rule {
+    match is-active=false
+    opacity 1.0
+}
+
 window-rule {
     match app-id="^wps$"
     open-floating true
@@ -120,6 +128,7 @@ window-rule {
 
 window-rule {
     match app-id="thunar"
+    opacity 1.0
     background-effect {
         blur false
     }
@@ -132,7 +141,8 @@ window-rule {
 
 window-rule {
     match app-id=r#"^firefox"#
-    match app-id="code"
+    // VS Code 在 Wayland 下可能报 "code"，也可能报桌面文件名 com.microsoft.VSCode
+    match app-id=r#"(?i)^(code|com\.microsoft\.VSCode)$"#
     match app-id="dev.zed.Zed"
     default-column-width { proportion 1.0; }
     opacity 1.0
@@ -235,6 +245,16 @@ window-rule {
   shadow {
     off
   }
+}
+
+// Qt 菜单是方角，交给 niri 统一裁成圆角。
+window-rule {
+    match app-id=r#"^OICPP IDE$"#
+    match app-id=r#"QtScrcpy$"#
+    match app-id="^wps$"
+    popups {
+        geometry-corner-radius 10
+    }
 }
 
 //---------------------- keybinds ----------------------\\

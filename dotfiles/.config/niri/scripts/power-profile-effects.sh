@@ -102,7 +102,8 @@ generate_saver_config() {
 
         {
             gsub(/blur true/, "blur false")
-            gsub(/opacity 0\.92/, "opacity 1.0")
+            # Flatten every translucent-window rule, not just a fixed value.
+            gsub(/opacity 0\.[0-9]+/, "opacity 1.0")
             print
         }
     ' "$normal_config" > "$temporary"

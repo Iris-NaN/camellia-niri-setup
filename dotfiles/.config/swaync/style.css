@@ -91,3 +91,9 @@ image {
   border-radius: 0;
   padding: 0 20px 0 0;
 }
+
+/* 半透明通知底色，让 niri 的 background-effect 模糊透出来。
+   颜色仍来自 pywal 的 @noti-bg，只叠加 alpha。 */
+.notification-row .notification-background .notification {
+  background: alpha(@noti-bg, 0.86);
+}

@@ -54,6 +54,28 @@ ln -sf "$HOME/.cache/wal/colors-kitty.conf" "$HOME/.config/kitty/"
 niriConfig="$HOME/.config/niri/config.kdl"
 sed -i "s/active-color .*$/active-color \"$active_border_color\"/g" "$niriConfig"
 sed -i "s/inactive-color .*$/inactive-color \"$inactive_border_color\"/g" "$niriConfig"
+# Focus ring gradient: keep the two stops in sync with the palette above,
+# otherwise the static gradient would override the dynamic colors.
+sed -i "s/active-gradient .*$/active-gradient from=\"$active_border_color\" to=\"$inactive_border_color\" angle=45/g" "$niriConfig"
+
+# fuzzel launcher colors, derived from the same Pywal palette so the launcher
+# follows wallpaper changes instead of drifting from a hand-written palette.
+fuzzel_ini="$HOME/.config/fuzzel/fuzzel.ini"
+if [[ -f "$fuzzel_ini" ]]; then
+    sed -i \
+        -e "s/^background .*/background       = ${background#\#}99/" \
+        -e "s/^text .*/text             = ${foreground#\#}ff/" \
+        -e "s/^input .*/input            = ${foreground#\#}ff/" \
+        -e "s/^prompt .*/prompt           = ${color2#\#}ff/" \
+        -e "s/^placeholder .*/placeholder      = ${color8#\#}ff/" \
+        -e "s/^match .*/match            = ${color1#\#}ff/" \
+        -e "s/^selection .*/selection        = ${background#\#}cc/" \
+        -e "s/^selection-text .*/selection-text   = ${foreground#\#}ff/" \
+        -e "s/^selection-match .*/selection-match  = ${color1#\#}ff/" \
+        -e "s/^border .*/border           = ${color8#\#}aa/" \
+        -e "s/^counter .*/counter          = ${color8#\#}ff/" \
+        "$fuzzel_ini"
+fi
 
 # Apply new colors dynamically
 if pidof kitty >/dev/null; then
