@@ -1,6 +1,9 @@
 #!/bin/bash
 
 scripts_dir="$HOME/.config/niri/scripts"
+
+# DMS owns GTK/Qt/Kvantum app theming; pywal only updates the DMS theme.
+export DMS_APP_THEMES=1
 current_wallpaper="$HOME/.config/niri/.cache/current_wallpaper.png"
 current_mode=$(cat "$HOME/.config/niri/.cache/.current_mode")
 

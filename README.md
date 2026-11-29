@@ -206,23 +206,28 @@ matches the desktop palette and opens straight on the password field instead of
 the greeter's "Press any key" screen. The installed theme has to be owned by the
 target user; `deploy-system-config.sh` chowns it after copying.
 
-`~/.config/matugen/palette-inject.json` also registers the Pywal palette with
-DMS's palette-inject feature: `pywal-palette-json.sh` prints a flat JSON object
-under the `pywal` namespace, so matugen templates can use `{{pywal.color2}}`,
-`{{pywal.background}}` and the other keys. It only feeds matugen templates; the
-shell keeps using the `customThemeFile` generated above.
+Application themes are owned by **DMS**, not written directly by Pywal:
 
-DMS user templates (`~/.config/matugen/config.toml`) write that injected palette
-into kitty and Qt as well: kitty gets `~/.config/kitty/pywal-theme.conf`, and
-qt5ct/qt6ct get `colors/pywal.conf` with `color_scheme_path` pointing at it. The
-matching DMS built-in templates are disabled so their Material-derived colours
-cannot override these files. DMS sends `SIGUSR1` to running kitty instances
-after a wallpaper change; Qt applications need a restart to pick up the new
-palette.
+- DMS's built-in GTK, Qt5ct, Qt6ct, Kcolorscheme and kitty templates generate
+  the files from the active DMS theme;
+- `qt5ct/qt6ct` use
+  `color_scheme_path=~/.local/share/color-schemes/DankMatugen.colors` with
+  `style=Fusion`;
+- GTK reads `dank-colors.css` through an import, and kitty includes
+  `dank-theme.conf`;
+- the **Apply GTK colors / Apply Qt colors** buttons work: they point the
+  applications at those files, while Matugen generates the contents.
 
-These templates rely on DMS running palette-inject for custom (stock-color)
-themes as well. DMS 2.1.2 and older skip that path, so the templates only work
-after the corresponding patch is applied or merged upstream.
+`pywal.sh` exports `DMS_APP_THEMES=1`, which skips Pywal's own GTK/Qt/Kvantum
+writers. The chain is `wallpaper → Pywal → DMS custom theme → DMS app
+templates`, so switching to another DMS theme later also retints GTK, Qt and
+kitty. Qt applications need a restart to pick up a new palette; DMS sends
+`SIGUSR1` to running kitty instances.
+
+Note: kitty's ANSI colours come from DMS's derived `dank16` palette, not from
+Pywal's raw ANSI values. Palette-inject (`{{pywal.*}}`) is still configured but
+user templates are disabled; using it requires the DMS patch that runs injection
+for custom themes.
 
 ## What is intentionally excluded
 

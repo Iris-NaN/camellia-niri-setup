@@ -184,19 +184,23 @@ Niri 就会自动重新点亮显示器。
 保持同一套配色，并且开机直接进入密码输入（不再先显示 “Press any key” 假锁屏）。
 主题目录需要在部署时属于当前用户，`deploy-system-config.sh` 会在复制后 chown。
 
-`~/.config/matugen/palette-inject.json` 另外把 pywal 调色板注册给 DMS 的「注入调色板」：
-`pywal-palette-json.sh` 输出扁平 JSON，命名空间为 `pywal`，matugen 模板里可以用
-`{{pywal.color2}}`、`{{pywal.background}}` 等变量。它只服务 matugen 模板，不参与
-DMS 壳自身的配色——壳仍然使用上面生成的 `customThemeFile`。
+应用主题由 **DMS** 负责，而不是 pywal 直接写 GTK/Qt：
 
-DMS 的用户模板（`~/.config/matugen/config.toml`）会把这套注入色写进 kitty 和 Qt：
-kitty 生成 `~/.config/kitty/pywal-theme.conf`，qt5ct/qt6ct 生成
-`colors/pywal.conf` 并把 `color_scheme_path` 指过去。对应的 DMS 内置模板已关闭，
-避免 Material 派生色覆盖。换壁纸后 kitty 的现有窗口由 DMS 发送 `SIGUSR1` 重载；
-Qt 应用需要重启才能拿到新配色。
+- DMS 内置的 GTK、Qt5ct、Qt6ct、Kcolorscheme、kitty 模板从当前 DMS 主题生成文件；
+- `qt5ct/qt6ct` 的 `color_scheme_path` 指向
+  `~/.local/share/color-schemes/DankMatugen.colors`，`style=Fusion`；
+- GTK 通过 `dank-colors.css` 的 import 取色，kitty include `dank-theme.conf`；
+- 设置里的 **Apply GTK colors / Apply Qt colors** 现在可以正常使用——它们只负责把
+  应用指到这些文件，文件本身由 Matugen 模板生成。
 
-这些模板依赖 DMS 在自定义主题（stock colors）下也执行 palette-inject；
-2.1.2 及更早版本没有该行为，需要应用对应补丁或等上游合并后才能生效。
+`pywal.sh` 会导出 `DMS_APP_THEMES=1`，跳过 pywal 自己的 GTK/Qt/Kvantum 写入。因此
+换壁纸时链路是 `壁纸 → pywal → DMS 自定义主题 → DMS 应用模板`；以后在 DMS 里直接
+切换主题，GTK/Qt/kitty 也会一起跟着变。Qt 应用需要重启才能拿到新配色；kitty 现有
+窗口由 DMS 发送 `SIGUSR1` 重载。
+
+注意：kitty 的 ANSI 色使用 DMS 派生的 `dank16` 调色板，而不是 pywal 的原始 ANSI 值。
+`palette-inject` 仍保留（`{{pywal.*}}` 命名空间），但默认不启用用户模板；若要使用它，
+需要 DMS 在自定义主题下执行注入的补丁。
 
 ## 有意排除的内容
 

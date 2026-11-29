@@ -66,7 +66,6 @@ fi
 # Matugen palette injection and the app templates point at paths in $HOME.
 for placeholder_file in \
     "$HOME/.config/matugen/palette-inject.json" \
-    "$HOME/.config/matugen/config.toml" \
     "$HOME/.config/qt5ct/qt5ct.conf" \
     "$HOME/.config/qt6ct/qt6ct.conf"; do
     if [[ -f $placeholder_file ]]; then
