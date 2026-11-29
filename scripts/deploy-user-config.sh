@@ -55,11 +55,13 @@ run mkdir -p "$HOME/.config/systemd/user"
 run cp -a "$root_dir/system/systemd-user/." "$HOME/.config/systemd/user/"
 
 # Recreate dynamic-color links for the target user's home directory.
-run ln -sfn "$HOME/.cache/wal/colors-swaync.css" "$HOME/.config/swaync/colors.css"
 run ln -sfn "$HOME/.cache/wal/colors-rofi-dark.rasi" "$HOME/.config/rofi/themes/rofi-colors.rasi"
 run ln -sfn "$HOME/.cache/wal/colors-kitty.conf" "$HOME/.config/kitty/colors-kitty.conf"
-run ln -sfn "$HOME/.cache/wal/colors-waybar.css" "$HOME/.config/wlogout/colors.css"
-run ln -sfn "$HOME/.cache/wal/colors-waybar.css" "$HOME/.config/waybar/theme.css"
+
+# DMS keeps its theme in a JSON file; the placeholder keeps it portable.
+if [[ -f "$HOME/.config/dms/settings.json" ]]; then
+    run sed -i "s|@HOME@|$HOME|g" "$HOME/.config/dms/settings.json"
+fi
 
 # GTK 4 follows the packaged Layan theme without copying generated theme files.
 if [[ -d /usr/share/themes/Layan-Dark/gtk-4.0 ]]; then
@@ -84,6 +86,13 @@ run mkdir -p "$wants_dir"
 for unit in swayidle.service niri-power-effects.service niri-power-effects.path; do
     run ln -sfn "../$unit" "$wants_dir/$unit"
 done
+
+# DMS ships its own user unit; it is what starts the shell with the session.
+if systemctl --user list-unit-files dms.service >/dev/null 2>&1; then
+    run systemctl --user enable dms.service
+else
+    printf '+ dms.service not found; is dux-shell installed?\n'
+fi
 
 # Remove links created by older releases that started these services for every
 # user session, including Plasma and text logins.

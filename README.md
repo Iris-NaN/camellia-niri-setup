@@ -8,8 +8,8 @@ state, destructive uninstall steps, and machine-specific output names.
 
 ## Included software
 
-- Graphical core: Niri, Kanshi, Waybar, SwayNC, Fuzzel/Rofi, Kitty, portals
-  and Polkit
+- Graphical core: Niri, Kanshi, Dux Modular Shell (DMS), Fuzzel/Rofi, Kitty,
+  portals and Polkit
 - Login: SDDM with the bundled SilentSDDM theme
 - Appearance: Layan Dark, Papirus Dark, Bibata cursor, Pywal dynamic colors
 - Files: Nautilus, GVfs and Ark
@@ -159,7 +159,7 @@ automatically.
 - Laptop backlights use `brightnessctl`; external monitors use `ddcutil`.
 - For multiple DDC/CI monitors, set `DDCUTIL_DISPLAY` to the desired ddcutil
   display number before invoking the brightness helper.
-- Battery and backlight Waybar modules hide themselves when the corresponding
+- Battery and backlight indicators hide themselves when the corresponding
   hardware is unavailable.
 
 For the machine these dotfiles were tuned on, `docs/hardware.en.md` records the
@@ -184,10 +184,10 @@ The `swayidle` service mirrors that behaviour:
 Put wallpapers in `~/Pictures/Wallpapers`. One default image is bundled. Static
 JPG/JPEG/PNG wallpapers are supported; animated GIF wallpapers are intentionally
 omitted along with the `mpvpaper` dependency. The existing Pywal workflow
-remains the color source; the installer recreates its
-Waybar, Kitty, Rofi, SwayNC and Wlogout links for the target user's home. It
-also regenerates the complete btop theme whenever the wallpaper palette
-changes.
+remains the color source. The installer recreates its Kitty and Rofi
+links for the target user's home, and `pywal.sh` also regenerates the DMS
+custom theme so the shell and applications share one palette. It refreshes
+the complete btop theme whenever the wallpaper palette changes.
 
 ## What is intentionally excluded
 

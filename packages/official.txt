@@ -2,8 +2,7 @@
 niri
 kanshi
 xwayland-satellite
-waybar
-swaync
+dux-shell
 swayidle
 fuzzel
 rofi

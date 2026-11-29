@@ -70,21 +70,18 @@ layout {
 
 //---------------------- startup ----------------------\\
 spawn-at-startup "kanshi"
-spawn-at-startup "waybar"
-spawn-at-startup "swaync"
 spawn-at-startup "fcitx5" "-d"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/startup.sh"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/polkit.sh"
 
 //---------------------- layer rules ----------------------\\
+// DMS 每个面板都会铺一层全屏 "…:background" 表面并请求模糊。niri 默认走 xray
+// （只取壁纸），于是整屏会浮出一层壁纸鬼影，看起来像不该存在的毛玻璃。这里关掉它。
 layer-rule {
-    match namespace="^waybar$"
-    shadow {
-        on
-    }
+    match namespace=":background$"
     background-effect {
-        blur true
+        blur false
     }
 }
 
@@ -304,6 +301,14 @@ window-rule {
 
 //---------------------- keybinds ----------------------\\
 include "conf.d/binds.kdl"
+
+// DMS 生成的片段。colors.kdl 故意不 include：主题走 pywal 同步的自定义主题。
+include "dms/windowrules.kdl"
+include "dms/wpblur.kdl"
+include "dms/cursor.kdl"
+include "dms/layout.kdl"
+include "dms/binds.kdl"
+include "dms/outputs.kdl"
 
 //---------------------- misc configuration ----------------------\\
 screenshot-path "~/Pictures/Screenshots/screenshot_niri_%Y-%m-%d %H-%M-%S.png"

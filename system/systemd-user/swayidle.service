@@ -4,14 +4,13 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
-# The "lock" event fires whenever a client requests a session lock, which covers
-# the Mod+L bind and any other locker. The helper locks the session first and
-# turns the monitors off afterwards; niri powers them back on when it receives
-# input or when the session is unlocked.
+# Idle timeouts now lock through DMS (dms-lock.sh falls back to swaylock when
+# DMS is not running). The old "lock" event handler is gone on purpose: DMS
+# does not use the wlr session-lock protocol, so re-triggering on that event
+# would just double-lock.
 ExecStart=/usr/bin/swayidle -w \
-    timeout 600 'swaylock -f' \
+    timeout 600 '%h/.config/niri/scripts/dms-lock.sh' \
     timeout 900 'niri msg action power-off-monitors' \
     resume 'niri msg action power-on-monitors' \
-    lock '%h/.config/niri/scripts/lock-screen.sh' \
     before-sleep 'niri msg action power-off-monitors'
 Restart=on-failure

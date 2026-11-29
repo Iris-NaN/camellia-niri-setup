@@ -22,7 +22,7 @@ get_icon() {
     fi
 }
 
-# Notify using swaync
+# Notify through the active notification daemon
 notify_user() {
     if [[ "$(get_volume)" == "Muted" ]]; then
         notify-send -e -h string:x-canonical-private-synchronous:volume_notif -u low -i "$(get_icon)" "Volume: Muted"

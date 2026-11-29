@@ -1,0 +1,6 @@
+binds {
+    Mod+D hotkey-overlay-title="打开应用启动器" { spawn-sh "dms ipc call launcher toggle"; }
+    Mod+L hotkey-overlay-title="锁定屏幕" { spawn-sh "~/.config/niri/scripts/dms-lock.sh"; }
+    Mod+Shift+Slash hotkey-overlay-title="显示快捷键帮助" { spawn-sh "dms ipc call keybinds toggle niri"; }
+    Mod+X hotkey-overlay-title="打开电源菜单" { spawn-sh "dms ipc call powermenu toggle"; }
+}

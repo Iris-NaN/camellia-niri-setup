@@ -23,8 +23,7 @@ while IFS= read -r reference; do
     fi
 done < <(
     grep -RhoE '(~|\$HOME)/\.config/niri/scripts/[A-Za-z0-9._-]+\.sh' \
-        "$root_dir/dotfiles/.config/niri" \
-        "$root_dir/dotfiles/.config/waybar" |
+        "$root_dir/dotfiles/.config/niri" |
         sort -u
 )
 
@@ -34,6 +33,8 @@ trap 'rm -rf "$temporary"' EXIT
 mkdir -p "$temporary/niri/conf.d"
 cp "$niri_dir/config.kdl" "$temporary/niri/config.kdl"
 cp "$niri_dir/conf.d/binds.kdl" "$temporary/niri/conf.d/binds.kdl"
+# The config includes DMS-generated fragments, so the sandbox needs them too.
+cp -a "$niri_dir/dms" "$temporary/niri/dms"
 NIRI_CONFIG_DIR="$temporary/niri" \
     "$niri_dir/scripts/power-profile-effects.sh" --generate-only
 

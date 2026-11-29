@@ -10,7 +10,7 @@ mkdir -p "$destination"
 
 items=(
     ".config/niri"
-    ".config/waybar"
+    ".config/dms"
     ".config/kitty"
     ".config/swaylock"
     ".config/swayidle"

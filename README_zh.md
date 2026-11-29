@@ -8,7 +8,8 @@
 
 ## 包含的软件
 
-- 图形环境核心：Niri、Kanshi、Waybar、SwayNC、Fuzzel/Rofi、Kitty、门户组件和 Polkit
+- 图形环境核心：Niri、Kanshi、Dux Modular Shell（DMS）、Fuzzel/Rofi、Kitty、
+  门户组件和 Polkit
 - 登录管理：SDDM，以及项目内附带的 SilentSDDM 主题
 - 外观：Layan Dark、Papirus Dark、Bibata 光标和 Pywal 动态配色
 - 文件管理：Nautilus、GVfs 和 Ark
@@ -145,7 +146,7 @@ kanshictl reload         # 修改 ~/.config/kanshi/config 后重新加载
 - 笔记本背光使用 `brightnessctl`；外接显示器使用 `ddcutil`。
 - 使用多个 DDC/CI 显示器时，请在调用亮度辅助脚本前，将 `DDCUTIL_DISPLAY`
   设置为目标显示器的 ddcutil 编号。
-- 对应硬件不可用时，Waybar 的电池和背光模块会自动隐藏。
+- 对应硬件不可用时，电池和背光指示器会自动隐藏。
 
 这套配置所针对的机器，其驱动、内核命令行、无线法规域设置以及无法从配置层面
 解决的硬件限制，记录在 `docs/hardware.md` 中。
@@ -166,9 +167,9 @@ kanshictl reload         # 修改 ~/.config/kanshi/config 后重新加载
 
 将壁纸放入 `~/Pictures/Wallpapers`。项目内附带一张默认图片。支持 JPG/JPEG/PNG
 静态壁纸；为了去掉 `mpvpaper` 依赖，默认不再支持动态 GIF 壁纸。现有的 Pywal 工作流
-仍然作为配色来源；安装程序会在目标用户的主目录中重新创建 Waybar、Kitty、
-Rofi、SwayNC 和 Wlogout 的相关链接，并在壁纸配色变化时重新生成完整的 btop
-主题。
+仍然作为配色来源。安装程序会在目标用户的主目录中重新创建 Kitty 和 Rofi
+的相关链接；`pywal.sh` 还会同步生成 DMS 的自定义主题，让壳与应用共用一套配色，
+并在壁纸变化时刷新完整的 btop 主题。
 
 ## 有意排除的内容
 
