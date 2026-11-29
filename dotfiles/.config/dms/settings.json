@@ -135,8 +135,7 @@
   "dashOptions": {
     "media": {
       "playerStyle": "material",
-      "animatedArt": true,
-      "titleFont": "Gochi Hand"
+      "animatedArt": true
     }
   },
   "barConfigs": [
@@ -244,6 +243,7 @@
   "osdWorkspaceEnabled": true,
   "osdAlwaysShowValue": false,
   "notificationPopupBodyInvokesAction": false,
+  "muteSoundsWhenMediaPlaying": false,
   "floatingWindowSyncGlobal": false,
   "niriLayoutRadiusOverride": 15,
   "avatarRing": "outline"
