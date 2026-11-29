@@ -189,6 +189,15 @@ Niri 就会自动重新点亮显示器。
 `{{pywal.color2}}`、`{{pywal.background}}` 等变量。它只服务 matugen 模板，不参与
 DMS 壳自身的配色——壳仍然使用上面生成的 `customThemeFile`。
 
+DMS 的用户模板（`~/.config/matugen/config.toml`）会把这套注入色写进 kitty 和 Qt：
+kitty 生成 `~/.config/kitty/pywal-theme.conf`，qt5ct/qt6ct 生成
+`colors/pywal.conf` 并把 `color_scheme_path` 指过去。对应的 DMS 内置模板已关闭，
+避免 Material 派生色覆盖。换壁纸后 kitty 的现有窗口由 DMS 发送 `SIGUSR1` 重载；
+Qt 应用需要重启才能拿到新配色。
+
+这些模板依赖 DMS 在自定义主题（stock colors）下也执行 palette-inject；
+2.1.2 及更早版本没有该行为，需要应用对应补丁或等上游合并后才能生效。
+
 ## 有意排除的内容
 
 - 生成的 Pywal 缓存和缩略图缓存

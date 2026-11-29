@@ -212,6 +212,18 @@ under the `pywal` namespace, so matugen templates can use `{{pywal.color2}}`,
 `{{pywal.background}}` and the other keys. It only feeds matugen templates; the
 shell keeps using the `customThemeFile` generated above.
 
+DMS user templates (`~/.config/matugen/config.toml`) write that injected palette
+into kitty and Qt as well: kitty gets `~/.config/kitty/pywal-theme.conf`, and
+qt5ct/qt6ct get `colors/pywal.conf` with `color_scheme_path` pointing at it. The
+matching DMS built-in templates are disabled so their Material-derived colours
+cannot override these files. DMS sends `SIGUSR1` to running kitty instances
+after a wallpaper change; Qt applications need a restart to pick up the new
+palette.
+
+These templates rely on DMS running palette-inject for custom (stock-color)
+themes as well. DMS 2.1.2 and older skip that path, so the templates only work
+after the corresponding patch is applied or merged upstream.
+
 ## What is intentionally excluded
 
 - Generated Pywal and thumbnail caches

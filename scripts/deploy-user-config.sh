@@ -63,10 +63,16 @@ if [[ -f "$HOME/.config/dms/settings.json" ]]; then
     run sed -i "s|@HOME@|$HOME|g" "$HOME/.config/dms/settings.json"
 fi
 
-# Palette injection runs the helper from the niri scripts directory.
-if [[ -f "$HOME/.config/matugen/palette-inject.json" ]]; then
-    run sed -i "s|@HOME@|$HOME|g" "$HOME/.config/matugen/palette-inject.json"
-fi
+# Matugen palette injection and the app templates point at paths in $HOME.
+for placeholder_file in \
+    "$HOME/.config/matugen/palette-inject.json" \
+    "$HOME/.config/matugen/config.toml" \
+    "$HOME/.config/qt5ct/qt5ct.conf" \
+    "$HOME/.config/qt6ct/qt6ct.conf"; do
+    if [[ -f $placeholder_file ]]; then
+        run sed -i "s|@HOME@|$HOME|g" "$placeholder_file"
+    fi
+done
 
 # GTK 4 follows the packaged Layan theme without copying generated theme files.
 if [[ -d /usr/share/themes/Layan-Dark/gtk-4.0 ]]; then

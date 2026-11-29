@@ -1,0 +1,13 @@
+[config]
+
+[templates.pywalkitty]
+input_path = '@HOME@/.config/matugen/templates/pywal-kitty.conf'
+output_path = '@HOME@/.config/kitty/pywal-theme.conf'
+
+[templates.pywalqt5]
+input_path = '@HOME@/.config/matugen/templates/pywal-qt.conf'
+output_path = '@HOME@/.config/qt5ct/colors/pywal.conf'
+
+[templates.pywalqt6]
+input_path = '@HOME@/.config/matugen/templates/pywal-qt.conf'
+output_path = '@HOME@/.config/qt6ct/colors/pywal.conf'
