@@ -1,0 +1,11 @@
+[Unit]
+Description=Watch DMS GTK colour files for adw-gtk3 updates
+
+[Path]
+PathChanged=%h/.config/gtk-3.0/dank-colors.css
+PathChanged=%h/.config/gtk-4.0/dank-colors.css
+PathModified=%h/.config/gtk-3.0/dank-colors.css
+PathModified=%h/.config/gtk-4.0/dank-colors.css
+
+[Install]
+WantedBy=default.target

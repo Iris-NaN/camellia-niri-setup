@@ -223,6 +223,10 @@ Application themes are owned by **DMS**, not written directly by Pywal:
   `[ColorScheme]` block from the qt5ct palette. qt5ct/qt6ct need that block to
   apply the palette, while KDE applications keep reading the sectioned scheme;
   this keeps **Apply Qt colors** working for both Qt5 and Qt6.
+- GTK3 uses adw-gtk3: install `adw-gtk-theme` and press **Apply GTK colors**
+  once so DMS copies and patches the theme; `dms-gtk-adw.path` re-patches those
+  copies whenever the DMS theme changes. GTK4 reads the `dank-colors.css`
+  import in `gtk-4.0/gtk.css`.
 
 `pywal.sh` exports `DMS_APP_THEMES=1`, which skips Pywal's own GTK/Qt/Kvantum
 writers. The chain is `wallpaper → Pywal → DMS custom theme → DMS app

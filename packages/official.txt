@@ -3,6 +3,7 @@ niri
 kanshi
 xwayland-satellite
 dux-shell
+adw-gtk-theme
 swayidle
 fuzzel
 rofi

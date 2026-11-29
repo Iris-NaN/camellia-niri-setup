@@ -1,0 +1,6 @@
+[Unit]
+Description=Repatch DMS adw-gtk3 copies after GTK colour changes
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/niri/scripts/dms-gtk-adw.sh

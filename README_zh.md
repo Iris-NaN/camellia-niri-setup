@@ -196,6 +196,9 @@ Niri 就会自动重新点亮显示器。
 - `dms-qt-scheme.path` 监听 DMS 的 `DankMatugen.colors`，把 qt5ct 的 `[ColorScheme]`
   段补进去。qt5ct/qt6ct 需要这一段才会应用调色板，KDE 应用仍然读分段格式；这样
   **Apply Qt colors** 对 Qt5/Qt6 都有效。
+- GTK3 走 adw-gtk3：安装 `adw-gtk-theme`，点一次 **Apply GTK colors** 让 DMS 复制并
+  补丁主题；`dms-gtk-adw.path` 会在 DMS 主题变化后自动重新补丁这些副本。GTK4 通过
+  `gtk-4.0/gtk.css` 里的 `dank-colors.css` import 取色。
 
 `pywal.sh` 会导出 `DMS_APP_THEMES=1`，跳过 pywal 自己的 GTK/Qt/Kvantum 写入。因此
 换壁纸时链路是 `壁纸 → pywal → DMS 自定义主题 → DMS 应用模板`；以后在 DMS 里直接
