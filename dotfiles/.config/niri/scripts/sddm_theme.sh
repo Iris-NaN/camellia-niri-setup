@@ -1,43 +1,104 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Keep the SilentSDDM login theme in sync with the current Pywal palette and
+# wallpaper.
+#
+# The theme directory has to be writable by the current user. deploy-system-
+# config.sh installs the theme with the invoking user's ownership so this can
+# run from pywal.sh without sudo.
+set -u
 
-# Path to your theme.conf file
-THEME_CONF="/usr/share/sddm/themes/SilentSDDM/configs/default-left.conf"
+theme_dir=${SDDM_THEME_DIR:-/usr/share/sddm/themes/SilentSDDM}
+theme_conf="$theme_dir/configs/default-left.conf"
+wallpaper=${SDDM_WALLPAPER:-$HOME/.config/niri/.cache/current_wallpaper.png}
+colors_json=${WAL_COLORS_JSON:-${XDG_CACHE_HOME:-$HOME/.cache}/wal/colors.json}
+quiet=0
+[[ ${1:-} == --quiet ]] && quiet=1
 
-# Wallpaper settings
-wallDir="$HOME/.config/niri/Wallpaper"
-currentWall=$(cat "$HOME/.config/niri/.cache/.wallpaper")
-
-# Match supported image extensions
-wallPath=$(find "$wallDir" -maxdepth 1 -type f -iname "${currentWall}.*" | head -n 1)
-wallName=$(basename "$wallPath")
-
-if [[ -z "$wallPath" || ! -f "$wallPath" ]]; then
-    echo "Wallpaper not found: $wallPath"
-    notify-send "SDDM" "❌ Wallpaper not found!"
+say() { (( quiet )) || printf '%s\n' "$*"; }
+fail() {
+    printf 'sddm_theme: %s\n' "$*" >&2
     exit 1
-fi
+}
 
+[[ -f $colors_json ]] || fail "missing palette: $colors_json (run pywal first)"
+[[ -f $theme_conf ]] || fail "missing theme config: $theme_conf"
+[[ -w $theme_conf ]] || fail "theme is not writable by $USER: $theme_dir"
+[[ -f $wallpaper ]] || fail "missing wallpaper: $wallpaper"
 
-# Extract colors from pywal
-FG=$(jq -r '.special.foreground' < ~/.cache/wal/colors.json)
-BG=$(jq -r '.special.background' < ~/.cache/wal/colors.json)
+palette=$(python3 - "$colors_json" <<'PY'
+import json
+import sys
 
-# Backup your theme.conf
-sudo cp "$THEME_CONF" "${THEME_CONF}.bak"
+with open(sys.argv[1], encoding="utf-8") as handle:
+    data = json.load(handle)
+print(data["special"]["background"])
+print(data["special"]["foreground"])
+print(data["colors"]["color2"])
+print(data["colors"]["color5"])
+PY
+) || fail "cannot read palette from $colors_json"
 
-# Copy wallpaper to SDDM theme backgrounds
-sudo cp "$wallPath" "/usr/share/sddm/themes/SilentSDDM/backgrounds/$wallName"
+read -r background foreground primary active <<<"$(printf '%s' "$palette" | paste -sd' ' -)"
+[[ -n ${background:-} && -n ${foreground:-} && -n ${primary:-} && -n ${active:-} ]] ||
+    fail "incomplete palette in $colors_json"
 
-# Update theme.conf with new wallpaper and colors
-sudo sed -i "s|^background =.*|background = \"$wallName\"|g" "$THEME_CONF"
-sudo sed -i "s|^active-background-color =.*|active-background-color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^background-color =.*|background-color = \"$BG\"|g" "$THEME_CONF"
-sudo sed -i "s|^color =.*|color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^active-border-color =.*|active-border-color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^inactive-border-color =.*|inactive-border-color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^active-content-color =.*|active-content-color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^content-color =.*|content-color = \"$FG\"|g" "$THEME_CONF"
-sudo sed -i "s|^border-color =.*|border-color = \"$FG\"|g" "$THEME_CONF"
+extension=${wallpaper##*.}
+extension=${extension,,}
+case $extension in
+    png|jpg|jpeg) ;;
+    *) fail "unsupported wallpaper format: $extension" ;;
+esac
+background_file="pywal.$extension"
 
-notify-send "SDDM" "✅ Wallpaper & colors updated!"
-echo "SDDM theme updated with new wallpaper and pywal colors!"
+install -m 0644 -- "$wallpaper" "$theme_dir/backgrounds/$background_file" ||
+    fail "cannot copy wallpaper into $theme_dir/backgrounds"
+
+python3 - "$theme_conf" "$background_file" "$background" "$foreground" "$primary" "$active" <<'PY'
+import re
+import sys
+
+conf, background_file, background, foreground, primary, active = sys.argv[1:7]
+text = open(conf, encoding="utf-8").read()
+
+# Recolour the bundled teal/dark palette first, then set the semantic accents.
+text = text.replace("#a1e6d7", foreground).replace("#0C0A0D", background)
+
+def set_value(source, section, key, value):
+    pattern = re.compile(r"(?ms)^\[" + re.escape(section) + r"\]\n(.*?)(?=^\[|\Z)")
+    match = pattern.search(source)
+    if not match:
+        return source
+    body, count = re.subn(
+        r"(?m)^" + re.escape(key) + r" = .*$", f"{key} = {value}", match.group(1)
+    )
+    if count == 0:
+        body = match.group(1).rstrip("\n") + f"\n{key} = {value}\n"
+    return source[: match.start(1)] + body + source[match.end(1):]
+
+settings = [
+    # Login goes straight to the password field; the greeter's fake lock screen
+    # only added an extra "Press any key" before typing.
+    ("LockScreen", "display", "false"),
+    ("LockScreen", "background", f'"{background_file}"'),
+    ("LockScreen", "use-background-color", "false"),
+    ("LockScreen", "background-color", f'"{background}"'),
+    ("LockScreen", "blur", "0"),
+    ("LockScreen", "brightness", "-0.25"),
+    ("LoginScreen", "background", f'"{background_file}"'),
+    ("LoginScreen", "use-background-color", "false"),
+    ("LoginScreen", "background-color", f'"{background}"'),
+    ("LoginScreen", "blur", "64"),
+    ("LoginScreen", "brightness", "-0.45"),
+    ("LoginScreen.LoginArea.PasswordInput", "border-color", f'"{primary}"'),
+    ("LoginScreen.LoginArea.LoginButton", "border-color", f'"{primary}"'),
+    ("LoginScreen.LoginArea.LoginButton", "active-background-color", f'"{active}"'),
+    ("LoginScreen.LoginArea.Avatar", "active-border-color", f'"{active}"'),
+]
+for section, key, value in settings:
+    text = set_value(text, section, key, value)
+
+open(conf, "w", encoding="utf-8").write(text)
+PY
+[[ $? -eq 0 ]] || fail "cannot patch $theme_conf"
+
+say "SDDM theme synced: background=$background_file, bg=$background, fg=$foreground, primary=$primary, active=$active"

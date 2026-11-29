@@ -199,6 +199,13 @@ links for the target user's home, and `pywal.sh` also regenerates the DMS
 custom theme so the shell and applications share one palette. It refreshes
 the complete btop theme whenever the wallpaper palette changes.
 
+`pywal.sh` also runs `sddm_theme.sh`: it copies the current wallpaper into
+SilentSDDM's `backgrounds/` directory and rewrites the theme config with
+Pywal's background, foreground and accent colours. The login screen therefore
+matches the desktop palette and opens straight on the password field instead of
+the greeter's "Press any key" screen. The installed theme has to be owned by the
+target user; `deploy-system-config.sh` chowns it after copying.
+
 ## What is intentionally excluded
 
 - Generated Pywal and thumbnail caches

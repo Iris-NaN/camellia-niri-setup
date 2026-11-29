@@ -38,6 +38,9 @@ if (( install_sddm_theme )); then
     fi
     run sudo install -d -m 0755 /etc/sddm.conf.d /usr/share/sddm/themes/SilentSDDM
     run sudo cp -a "$root_dir/assets/sddm/SilentSDDM/." /usr/share/sddm/themes/SilentSDDM/
+    # sddm_theme.sh rewrites the theme config and copies the wallpaper on every
+    # wallpaper change, so keep the installed theme user-owned (SDDM only reads it).
+    run sudo chown -R "${SUDO_USER:-$USER}" /usr/share/sddm/themes/SilentSDDM
     run sudo install -m 0644 "$root_dir/system/sddm.conf.d/theme.conf" /etc/sddm.conf.d/theme.conf
     run sudo install -m 0644 "$root_dir/system/sddm.conf.d/virtualkbd.conf" /etc/sddm.conf.d/virtualkbd.conf
 else

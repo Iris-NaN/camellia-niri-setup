@@ -80,6 +80,10 @@ fi
 # file and asks the running shell to reload it).
 python3 "$scripts_dir/dms-theme-sync.py" --quiet >/dev/null 2>&1 || true
 
+# Keep the SDDM login theme in the same palette and wallpaper. Best effort: the
+# theme might not be installed, and the theme directory has to be user-writable.
+"$scripts_dir/sddm_theme.sh" --quiet >/dev/null 2>&1 || true
+
 # Apply new colors dynamically
 if pidof kitty >/dev/null; then
     kill -SIGUSR1 $(pidof kitty)

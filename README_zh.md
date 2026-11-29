@@ -179,6 +179,11 @@ Niri 就会自动重新点亮显示器。
 的相关链接；`pywal.sh` 还会同步生成 DMS 的自定义主题，让壳与应用共用一套配色，
 并在壁纸变化时刷新完整的 btop 主题。
 
+`pywal.sh` 还会调用 `sddm_theme.sh`：把当前壁纸复制进 SilentSDDM 的
+`backgrounds/`，并用 pywal 的底色、前景和强调色重写主题配置。登录页因此和桌面
+保持同一套配色，并且开机直接进入密码输入（不再先显示 “Press any key” 假锁屏）。
+主题目录需要在部署时属于当前用户，`deploy-system-config.sh` 会在复制后 chown。
+
 ## 有意排除的内容
 
 - 生成的 Pywal 缓存和缩略图缓存
