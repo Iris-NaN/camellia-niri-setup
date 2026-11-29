@@ -208,6 +208,10 @@ niri 的焦点环/边框颜色来自 DMS 生成的 `~/.config/niri/dms/colors.kd
 `dms-niri-colors.path` 会在该文件更新后自动 reload niri，所以换壁纸或切换 DMS
 主题时焦点颜色也会跟着变。`pywal.sh` 在 `.current_mode` 为空/未知时按暗色刷新
 调色板，避免换壁纸后 `colors.json` 和 DMS 主题文件不更新。
+壁纸画面由 DMS 自己渲染（不再启动 swaybg）。`set-wallpaper.sh` 通过
+`dms ipc call wallpaper set` 把壁纸交给 DMS；`dms-wallpaper.path` 监听 DMS 的
+`session.json`，在 DMS 设置或桌面右键菜单里换壁纸后会自动同步 pywal 调色板和
+DMS 主题。
 
 注意：kitty 的 ANSI 色使用 DMS 派生的 `dank16` 调色板，而不是 pywal 的原始 ANSI 值。
 `palette-inject` 仍保留（`{{pywal.*}}` 命名空间），但默认不启用用户模板；若要使用它，

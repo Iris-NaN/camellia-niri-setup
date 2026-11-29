@@ -238,6 +238,10 @@ niri's focus-ring/border colours come from the DMS-generated
 file changes, so focus colours follow wallpaper and DMS theme changes. When
 `.current_mode` is empty or unknown, `pywal.sh` regenerates the palette as dark
 instead of silently keeping the old `colors.json` and DMS theme.
+DMS renders the wallpaper itself (swaybg is no longer started). `set-wallpaper.sh`
+hands the file to DMS with `dms ipc call wallpaper set`, and `dms-wallpaper.path`
+watches DMS's `session.json` so changing the wallpaper in DMS settings or from
+the desktop context menu updates the pywal palette and DMS theme as well.
 
 Note: kitty's ANSI colours come from DMS's derived `dank16` palette, not from
 Pywal's raw ANSI values. Palette-inject (`{{pywal.*}}`) is still configured but

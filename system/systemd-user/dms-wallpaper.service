@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync DMS wallpaper selection to pywal and the DMS theme
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/niri/scripts/dms-wallpaper-sync.sh

@@ -135,7 +135,7 @@ fi
 
 if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
     run systemctl --user daemon-reload
-    run systemctl --user enable --now dms-qt-scheme.path dms-gtk-adw.path dms-niri-colors.path
+    run systemctl --user enable --now dms-qt-scheme.path dms-gtk-adw.path dms-niri-colors.path dms-wallpaper.path
     run systemctl --user set-environment QT_QPA_PLATFORMTHEME=qt5ct QT_QPA_PLATFORMTHEME_QT6=qt6ct
 fi
 

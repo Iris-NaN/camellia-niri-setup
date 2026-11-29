@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch DMS wallpaper selection
+
+[Path]
+PathChanged=%h/.local/state/dms/session.json
+PathModified=%h/.local/state/dms/session.json
+
+[Install]
+WantedBy=default.target
