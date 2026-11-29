@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload niri after DMS regenerates its colour fragment
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/niri/scripts/dms-niri-colors.sh

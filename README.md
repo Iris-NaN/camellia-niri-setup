@@ -233,6 +233,11 @@ writers. The chain is `wallpaper → Pywal → DMS custom theme → DMS app
 templates`, so switching to another DMS theme later also retints GTK, Qt and
 kitty. Qt applications need a restart to pick up a new palette; DMS sends
 `SIGUSR1` to running kitty instances.
+niri's focus-ring/border colours come from the DMS-generated
+`~/.config/niri/dms/colors.kdl`; `dms-niri-colors.path` reloads niri when that
+file changes, so focus colours follow wallpaper and DMS theme changes. When
+`.current_mode` is empty or unknown, `pywal.sh` regenerates the palette as dark
+instead of silently keeping the old `colors.json` and DMS theme.
 
 Note: kitty's ANSI colours come from DMS's derived `dank16` palette, not from
 Pywal's raw ANSI values. Palette-inject (`{{pywal.*}}`) is still configured but

@@ -204,6 +204,10 @@ Niri 就会自动重新点亮显示器。
 换壁纸时链路是 `壁纸 → pywal → DMS 自定义主题 → DMS 应用模板`；以后在 DMS 里直接
 切换主题，GTK/Qt/kitty 也会一起跟着变。Qt 应用需要重启才能拿到新配色；kitty 现有
 窗口由 DMS 发送 `SIGUSR1` 重载。
+niri 的焦点环/边框颜色来自 DMS 生成的 `~/.config/niri/dms/colors.kdl`；
+`dms-niri-colors.path` 会在该文件更新后自动 reload niri，所以换壁纸或切换 DMS
+主题时焦点颜色也会跟着变。`pywal.sh` 在 `.current_mode` 为空/未知时按暗色刷新
+调色板，避免换壁纸后 `colors.json` 和 DMS 主题文件不更新。
 
 注意：kitty 的 ANSI 色使用 DMS 派生的 `dank16` 调色板，而不是 pywal 的原始 ANSI 值。
 `palette-inject` 仍保留（`{{pywal.*}}` 命名空间），但默认不启用用户模板；若要使用它，

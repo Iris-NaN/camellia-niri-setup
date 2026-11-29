@@ -5,17 +5,14 @@ scripts_dir="$HOME/.config/niri/scripts"
 # DMS owns GTK/Qt/Kvantum app theming; pywal only updates the DMS theme.
 export DMS_APP_THEMES=1
 current_wallpaper="$HOME/.config/niri/.cache/current_wallpaper.png"
-current_mode=$(cat "$HOME/.config/niri/.cache/.current_mode")
+current_mode=$(cat "$HOME/.config/niri/.cache/.current_mode" 2>/dev/null || true)
 
-current_wallpaper="$HOME/.config/niri/.cache/current_wallpaper.png"
 if [[ -f "$current_wallpaper" ]]; then
     rm -rf "$HOME/.cache/wal/schemes"
-    if [[ -f "$HOME/.config/niri/.cache/.current_mode" ]]; then
-        if [[ "$current_mode" == "dark" ]]; then
-            wal -q -e -i "$current_wallpaper"
-        elif [[ "$current_mode" == "light" ]]; then
-            wal -q -e -l -i "$current_wallpaper"
-        fi
+    # Empty/unknown mode must still regenerate the palette; otherwise a stale
+    # colors.json silently keeps the old DMS theme after a wallpaper change.
+    if [[ "$current_mode" == "light" ]]; then
+        wal -q -e -l -i "$current_wallpaper"
     else
         wal -q -e -i "$current_wallpaper"
     fi
@@ -51,14 +48,6 @@ sed -i "s/active_border_color .*$/active_border_color $active_border_color/g" "$
 sed -i "s/inactive_border_color .*$/inactive_border_color $inactive_border_color/g" "$kitty"
 
 ln -sf "$HOME/.cache/wal/colors-kitty.conf" "$HOME/.config/kitty/"
-
-# niri colors.
-niriConfig="$HOME/.config/niri/config.kdl"
-sed -i "s/active-color .*$/active-color \"$active_border_color\"/g" "$niriConfig"
-sed -i "s/inactive-color .*$/inactive-color \"$inactive_border_color\"/g" "$niriConfig"
-# Focus ring gradient: keep the two stops in sync with the palette above,
-# otherwise the static gradient would override the dynamic colors.
-sed -i "s/active-gradient .*$/active-gradient from=\"$active_border_color\" to=\"$inactive_border_color\" angle=45/g" "$niriConfig"
 
 # fuzzel launcher colors, derived from the same Pywal palette so the launcher
 # follows wallpaper changes instead of drifting from a hand-written palette.

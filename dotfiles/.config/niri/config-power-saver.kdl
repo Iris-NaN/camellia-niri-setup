@@ -51,9 +51,6 @@ layout {
     default-column-width { proportion 0.5; }
     focus-ring {
         width 3
-        active-color "#dbe3c8"
-        active-gradient from="#dbe3c8" to="#D2CE4B" angle=45
-        inactive-color "#D2CE4B"
     }
     border {
         off
@@ -263,13 +260,14 @@ window-rule {
 //---------------------- keybinds ----------------------\\
 include "conf.d/binds.kdl"
 
-// DMS 生成的片段。colors.kdl 故意不 include：主题走 pywal 同步的自定义主题。
+// DMS 生成的片段。colors.kdl 只含颜色，让焦点环/边框跟随 DMS 主题。
 // outputs.kdl 也不 include：显示器布局归 kanshi 管，DMS 那份会把位置拉回它自己
 // 检测到的排法，接外接屏后会打架。
 include "dms/windowrules.kdl"
 include "dms/wpblur.kdl"
 include "dms/cursor.kdl"
 include "dms/layout.kdl"
+include "dms/colors.kdl"
 include "dms/binds.kdl"
 
 //---------------------- misc configuration ----------------------\\
@@ -282,6 +280,7 @@ hotkey-overlay {
 //---------------------- environment ----------------------\\
 environment {
     QT_QPA_PLATFORMTHEME "qt5ct"
+    QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
     QT_QUICK_CONTROLS_STYLE "org.kde.desktop"
     QT_QPA_PLATFORM "wayland;xcb"
     QT_ICON_THEME "Papirus-Dark"
