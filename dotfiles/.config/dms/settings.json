@@ -135,7 +135,8 @@
   "dashOptions": {
     "media": {
       "playerStyle": "material",
-      "animatedArt": true
+      "animatedArt": true,
+      "titleFont": "Gochi Hand"
     }
   },
   "barConfigs": [

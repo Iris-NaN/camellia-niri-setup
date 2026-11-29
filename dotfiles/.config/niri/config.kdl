@@ -28,8 +28,10 @@ input {
     focus-follows-mouse
 }
 
-// Outputs intentionally use Niri's automatic layout for portability.
-// Copy a profile from this repository's profiles/ directory when needed.
+// Outputs are managed by Kanshi (see dotfiles/.config/kanshi/config). Keeping a
+// single source of truth avoids fighting with the file DMS regenerates.
+// On a fresh machine the portable fallback profile enables every connected
+// output with Niri's automatic layout.
 
 //---------------------- decoration ----------------------\\
 layout {
@@ -71,7 +73,7 @@ layout {
 //---------------------- startup ----------------------\\
 spawn-at-startup "kanshi"
 spawn-at-startup "fcitx5" "-d"
-spawn-sh-at-startup "wl-paste --watch cliphist store"
+spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/startup.sh"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/polkit.sh"
 
@@ -303,12 +305,13 @@ window-rule {
 include "conf.d/binds.kdl"
 
 // DMS 生成的片段。colors.kdl 故意不 include：主题走 pywal 同步的自定义主题。
+// outputs.kdl 也不 include：显示器布局归 kanshi 管，DMS 那份会把位置拉回它自己
+// 检测到的排法，接外接屏后会打架。
 include "dms/windowrules.kdl"
 include "dms/wpblur.kdl"
 include "dms/cursor.kdl"
 include "dms/layout.kdl"
 include "dms/binds.kdl"
-include "dms/outputs.kdl"
 
 //---------------------- misc configuration ----------------------\\
 screenshot-path "~/Pictures/Screenshots/screenshot_niri_%Y-%m-%d %H-%M-%S.png"
@@ -320,7 +323,6 @@ hotkey-overlay {
 //---------------------- environment ----------------------\\
 environment {
     QT_QPA_PLATFORMTHEME "qt5ct"
-    QT_QPA_PLATFORM_THEME "qt5ct"
     QT_QUICK_CONTROLS_STYLE "org.kde.desktop"
     QT_QPA_PLATFORM "wayland;xcb"
     QT_ICON_THEME "Papirus-Dark"

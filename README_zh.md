@@ -153,15 +153,14 @@ kanshictl reload         # 修改 ~/.config/kanshi/config 后重新加载
 
 ## 锁屏与空闲行为
 
-`Mod+L` 会调用 `lock-screen.sh`：先用 swaylock 锁定会话，然后才关闭显示器，
-因此未锁定的桌面不会出现在屏幕上。只要会话收到输入或解除锁定，Niri 就会自动
-重新点亮显示器。
+`Mod+L` 会调用 `dms-lock.sh`：由 DMS 锁定会话并关闭显示器（DMS 没在运行时回退到
+`swaylock`），因此未锁定的桌面不会出现在屏幕上。只要会话收到输入或解除锁定，
+Niri 就会自动重新点亮显示器。
 
 `swayidle` 服务采用同样的策略：
 
-- `timeout 600` 锁定会话，`timeout 900` 关闭显示器。
-- `lock` 处理来自任何客户端的锁屏请求（包括 `Mod+L`），`before-sleep` 在挂起前
-  关闭显示器。
+- `timeout 600` 调用同一个 `dms-lock.sh`，`timeout 900` 关闭显示器。
+- `before-sleep` 在挂起前关闭显示器。
 
 ## 壁纸和动态配色
 

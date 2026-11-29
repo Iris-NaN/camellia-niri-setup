@@ -20,6 +20,13 @@ notify_user() {
         -u low -i "$icon" "Brightness: ${current}%"
 }
 
+# Prefer DMS so brightness changes show the same themed OSD as volume. Fall back
+# to the brightnessctl / ddcutil paths below when the shell is not running.
+dms_brightness() { # $1 = increment | decrement
+    command -v dms >/dev/null 2>&1 || return 1
+    dms ipc call brightness "$1" '10%' '' >/dev/null 2>&1
+}
+
 if compgen -G '/sys/class/backlight/*' >/dev/null; then
     get_brightness() {
         brightnessctl -m | awk -F, 'NR == 1 { gsub(/%/, "", $4); print $4 }'
@@ -34,8 +41,8 @@ if compgen -G '/sys/class/backlight/*' >/dev/null; then
 
     case ${1:---get} in
         --get) get_brightness ;;
-        up) change_brightness '+10%' ;;
-        down) change_brightness '10%-' ;;
+        up) dms_brightness increment || change_brightness '+10%' ;;
+        down) dms_brightness decrement || change_brightness '10%-' ;;
         *) printf 'Usage: %s {--get|up|down}\n' "$0" >&2; exit 64 ;;
     esac
 else
@@ -63,8 +70,8 @@ else
 
     case ${1:---get} in
         --get) get_brightness ;;
-        up) change_brightness 10 ;;
-        down) change_brightness -10 ;;
+        up) dms_brightness increment || change_brightness 10 ;;
+        down) dms_brightness decrement || change_brightness -10 ;;
         *) printf 'Usage: %s {--get|up|down}\n' "$0" >&2; exit 64 ;;
     esac
 fi

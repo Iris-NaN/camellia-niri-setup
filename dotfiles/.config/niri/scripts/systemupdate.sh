@@ -148,8 +148,6 @@ package_update() {
             error_notification "$error_sign" "Error!" "Sorry, could not update packages"
         fi
     fi
-
-    "$scripts_dir/waybar-reload.sh" --reload
 }
 
 case $1 in

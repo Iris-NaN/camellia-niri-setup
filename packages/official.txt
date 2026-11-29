@@ -24,6 +24,7 @@ qt6-virtualkeyboard
 nwg-look
 qt5ct
 qt6ct
+kvantum
 papirus-icon-theme
 imagemagick
 noto-fonts
@@ -50,13 +51,13 @@ fcitx5-material-color
 # Basic desktop and command-line tools
 zsh
 networkmanager
-network-manager-applet
+bluez
+bluez-utils
 pipewire
 pipewire-alsa
 pipewire-pulse
 wireplumber
 pavucontrol
-blueman
 brightnessctl
 ddcutil
 playerctl
@@ -67,9 +68,6 @@ libnotify
 xdg-utils
 psmisc
 zenity
-grim
-slurp
-satty
 power-profiles-daemon
 upower
 btop

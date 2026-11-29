@@ -102,8 +102,9 @@ kernel: cfg80211: failed to load regulatory.db
   的。修复方式是从会话相关单元里删除多余的 `Requisite`，保留 `PartOf` 与
   `After=`。见提交 `f779bdc`。
 - **锁屏时屏幕不灭**：`swayidle` 的 `lock` 事件原先只跑 `swaylock`。现在改为
-  调用 `lock-screen.sh`：先锁定，再 `niri msg action power-off-monitors`。niri
-  在收到输入或解锁时会自动点亮显示器，无需额外处理。见提交 `bc1f19e`。
+  先锁定，再关闭显示器。niri 在收到输入或解锁时会自动点亮显示器，无需额外处理。
+  见提交 `bc1f19e`。2026-11 迁移到 DMS 后，这一步由 `dms-lock.sh` 负责
+  （DMS 没在运行时回退 `swaylock`）。
 
 ## 复查方式
 

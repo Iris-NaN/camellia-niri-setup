@@ -6,15 +6,15 @@ binds {
     Mod+C hotkey-overlay-title="打开文件管理器" { spawn-sh "nautilus"; }
     Mod+E hotkey-overlay-title="打开浏览器" { spawn-sh "firefox-developer-edition"; }
 
-    // Backlight
+    // Backlight（脚本内部优先走 DMS IPC，DMS 不在时回退 brightnessctl/ddcutil）
     XF86MonBrightnessUp   allow-when-locked=true hotkey-overlay-title=null { spawn-sh "~/.config/niri/scripts/brightness.sh up" ; }
     XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn-sh "~/.config/niri/scripts/brightness.sh down" ; }
 
-    // Audio (cap output volume at 100%)
-    XF86AudioRaiseVolume  allow-when-locked=true hotkey-overlay-title=null { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 0.05+"; }
-    XF86AudioLowerVolume  allow-when-locked=true hotkey-overlay-title=null { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    XF86AudioMute         allow-when-locked=true hotkey-overlay-title=null { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute      allow-when-locked=true hotkey-overlay-title=null { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    // Audio（走 DMS：自带 OSD、100% 封顶；DMS 不在时回退 wpctl）
+    XF86AudioRaiseVolume  allow-when-locked=true hotkey-overlay-title=null { spawn-sh "dms ipc call audio increment 5% || wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 0.05+"; }
+    XF86AudioLowerVolume  allow-when-locked=true hotkey-overlay-title=null { spawn-sh "dms ipc call audio decrement 5% || wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute         allow-when-locked=true hotkey-overlay-title=null { spawn-sh "dms ipc call audio mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute      allow-when-locked=true hotkey-overlay-title=null { spawn-sh "dms ipc call audio micmute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Media
     // 两个键都走同一个去抖脚本：不管耳机固件发的是 Play 还是 Pause，
@@ -59,6 +59,10 @@ binds {
     Mod+Ctrl+Shift+Up hotkey-overlay-title="当前列移到上方屏幕" { move-column-to-monitor-up; }
     Mod+Ctrl+Shift+Down hotkey-overlay-title="当前列移到下方屏幕" { move-column-to-monitor-down; }
 
+    // Kanshi owns the output layout; this rewrites its docked profile so the
+    // choice survives hotplug instead of being reset on the next dock event.
+    Mod+Shift+M hotkey-overlay-title="切换外接屏位置（上/右）" { spawn-sh "$HOME/.config/niri/scripts/monitor-layout.sh toggle"; }
+
     // Wallpapers: choose or quickly randomize
     Mod+W hotkey-overlay-title=null { spawn-sh "$HOME/.config/niri/scripts/WallpaperSelect.sh thm1"; }
     Mod+Shift+W hotkey-overlay-title=null { spawn-sh "$HOME/.config/niri/scripts/Wallpaper.sh"; }
@@ -96,8 +100,7 @@ binds {
     Mod+A hotkey-overlay-title="切换总览" { toggle-overview; }
 
     // Utilities and low-frequency system management
-    Mod+Alt+C hotkey-overlay-title=null { spawn-sh "~/.config/niri/scripts/cliphist.sh c"; }
-    Mod+Alt+B hotkey-overlay-title=null { spawn-sh "~/.config/niri/scripts/waybar-reload.sh --reload"; }
+    // 剪贴板历史 / 夜间模式 / 取色器都走 DMS，键位统一放在 dms/binds.kdl。
     Mod+Alt+M hotkey-overlay-title=null { spawn-sh "~/.config/niri/scripts/toggle-bt-profile.sh"; }
 
     // Screenshots

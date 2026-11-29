@@ -113,10 +113,10 @@ not need further investigation:
   to drop the redundant `Requisite` from the session units while keeping `PartOf`
   and `After=`. See commit `f779bdc`.
 - **The screen stayed on while locked.** The `swayidle` `lock` event used to run
-  `swaylock` only. It now calls `lock-screen.sh`, which locks first and then runs
-  `niri msg action power-off-monitors`. Niri powers the monitors back on when it
-  receives input or when the session is unlocked, so no extra wiring is needed.
-  See commit `bc1f19e`.
+  `swaylock` only. It now locks first and then powers the monitors off; Niri turns
+  them back on when it receives input or when the session is unlocked, so no extra
+  wiring is needed. See commit `bc1f19e`. Since the 2026-11 move to DMS this step
+  is handled by `dms-lock.sh` (falling back to `swaylock` when DMS is not running).
 
 ## How to re-check
 
