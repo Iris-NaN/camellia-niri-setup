@@ -11,6 +11,7 @@ mkdir -p "$destination"
 items=(
     ".config/niri"
     ".config/dms"
+    ".config/fcitx5"
     ".config/kitty"
     ".config/swaylock"
     ".config/swayidle"
