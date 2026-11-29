@@ -1,0 +1,11 @@
+{
+  "palettes": [
+    {
+      "enabled": true,
+      "namespace": "pywal",
+      "command": "@HOME@/.config/niri/scripts/pywal-palette-json.sh",
+      "args": [],
+      "output_file": ""
+    }
+  ]
+}

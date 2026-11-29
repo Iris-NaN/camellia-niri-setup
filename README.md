@@ -206,6 +206,12 @@ matches the desktop palette and opens straight on the password field instead of
 the greeter's "Press any key" screen. The installed theme has to be owned by the
 target user; `deploy-system-config.sh` chowns it after copying.
 
+`~/.config/matugen/palette-inject.json` also registers the Pywal palette with
+DMS's palette-inject feature: `pywal-palette-json.sh` prints a flat JSON object
+under the `pywal` namespace, so matugen templates can use `{{pywal.color2}}`,
+`{{pywal.background}}` and the other keys. It only feeds matugen templates; the
+shell keeps using the `customThemeFile` generated above.
+
 ## What is intentionally excluded
 
 - Generated Pywal and thumbnail caches

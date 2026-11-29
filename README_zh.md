@@ -184,6 +184,11 @@ Niri 就会自动重新点亮显示器。
 保持同一套配色，并且开机直接进入密码输入（不再先显示 “Press any key” 假锁屏）。
 主题目录需要在部署时属于当前用户，`deploy-system-config.sh` 会在复制后 chown。
 
+`~/.config/matugen/palette-inject.json` 另外把 pywal 调色板注册给 DMS 的「注入调色板」：
+`pywal-palette-json.sh` 输出扁平 JSON，命名空间为 `pywal`，matugen 模板里可以用
+`{{pywal.color2}}`、`{{pywal.background}}` 等变量。它只服务 matugen 模板，不参与
+DMS 壳自身的配色——壳仍然使用上面生成的 `customThemeFile`。
+
 ## 有意排除的内容
 
 - 生成的 Pywal 缓存和缩略图缓存
