@@ -192,6 +192,10 @@ Niri 就会自动重新点亮显示器。
 - GTK 通过 `dank-colors.css` 的 import 取色，kitty include `dank-theme.conf`；
 - 设置里的 **Apply GTK colors / Apply Qt colors** 现在可以正常使用——它们只负责把
   应用指到这些文件，文件本身由 Matugen 模板生成。
+- Qt6 需要官方 `qt6ct` 包（`qt6ct-kde` 0.11-8 在 Qt 6.12 下无法应用调色板）；
+- `dms-qt-scheme.path` 监听 DMS 的 `DankMatugen.colors`，把 qt5ct 的 `[ColorScheme]`
+  段补进去。qt5ct/qt6ct 需要这一段才会应用调色板，KDE 应用仍然读分段格式；这样
+  **Apply Qt colors** 对 Qt5/Qt6 都有效。
 
 `pywal.sh` 会导出 `DMS_APP_THEMES=1`，跳过 pywal 自己的 GTK/Qt/Kvantum 写入。因此
 换壁纸时链路是 `壁纸 → pywal → DMS 自定义主题 → DMS 应用模板`；以后在 DMS 里直接

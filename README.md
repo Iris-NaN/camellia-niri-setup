@@ -217,6 +217,12 @@ Application themes are owned by **DMS**, not written directly by Pywal:
   `dank-theme.conf`;
 - the **Apply GTK colors / Apply Qt colors** buttons work: they point the
   applications at those files, while Matugen generates the contents.
+- Qt6 needs the official `qt6ct` package (`qt6ct-kde` 0.11-8 does not apply
+  palettes with Qt 6.12);
+- `dms-qt-scheme.path` watches `DankMatugen.colors` and prepends the
+  `[ColorScheme]` block from the qt5ct palette. qt5ct/qt6ct need that block to
+  apply the palette, while KDE applications keep reading the sectioned scheme;
+  this keeps **Apply Qt colors** working for both Qt5 and Qt6.
 
 `pywal.sh` exports `DMS_APP_THEMES=1`, which skips Pywal's own GTK/Qt/Kvantum
 writers. The chain is `wallpaper → Pywal → DMS custom theme → DMS app

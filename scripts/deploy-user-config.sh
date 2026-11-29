@@ -126,6 +126,12 @@ else
     printf '+ skip low-battery service: no battery detected\n'
 fi
 
+if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
+    run systemctl --user daemon-reload
+    run systemctl --user enable --now dms-qt-scheme.path
+    run systemctl --user set-environment QT_QPA_PLATFORMTHEME=qt5ct QT_QPA_PLATFORMTHEME_QT6=qt6ct
+fi
+
 if command -v gsettings >/dev/null; then
     run gsettings set org.gnome.desktop.interface gtk-theme Layan-Dark
     run gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark

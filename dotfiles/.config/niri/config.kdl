@@ -323,6 +323,7 @@ hotkey-overlay {
 //---------------------- environment ----------------------\\
 environment {
     QT_QPA_PLATFORMTHEME "qt5ct"
+    QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
     QT_QUICK_CONTROLS_STYLE "org.kde.desktop"
     QT_QPA_PLATFORM "wayland;xcb"
     QT_ICON_THEME "Papirus-Dark"

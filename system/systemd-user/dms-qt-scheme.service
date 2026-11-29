@@ -1,0 +1,6 @@
+[Unit]
+Description=Add Qt ColorScheme block to the DMS KDE colour scheme
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/niri/scripts/dms-qt-scheme.sh
