@@ -3,7 +3,6 @@ Description=Watch DMS niri colour fragment for reloads
 
 [Path]
 PathChanged=%h/.config/niri/dms/colors.kdl
-PathModified=%h/.config/niri/dms/colors.kdl
 
 [Install]
 WantedBy=default.target

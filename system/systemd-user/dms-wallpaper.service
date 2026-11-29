@@ -1,4 +1,5 @@
 [Unit]
+StartLimitIntervalSec=0
 Description=Sync DMS wallpaper selection to pywal and the DMS theme
 
 [Service]

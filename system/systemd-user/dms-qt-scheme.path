@@ -4,8 +4,6 @@ Description=Watch DMS theme files for Qt colour scheme updates
 [Path]
 PathChanged=%h/.local/share/color-schemes/DankMatugen.colors
 PathChanged=%h/.config/qt5ct/colors/matugen.conf
-PathModified=%h/.local/share/color-schemes/DankMatugen.colors
-PathModified=%h/.config/qt5ct/colors/matugen.conf
 
 [Install]
 WantedBy=default.target
