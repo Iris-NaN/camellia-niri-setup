@@ -1,4 +1,6 @@
 [Hotkey]
+# Disable the bare-Shift alt trigger; it activates the default IM by accident.
+AltTriggerKeys=
 # Enumerate when holding modifier of Toggle key
 EnumerateWithTriggerKeys=True
 # Enumerate Input Method Forward
@@ -20,9 +22,6 @@ ModifierOnlyKeyTimeout=250
 
 [Hotkey/DeactivateKeys]
 0=Hangul_Romaja
-
-[Hotkey/AltTriggerKeys]
-0=Shift_L
 
 [Hotkey/EnumerateGroupForwardKeys]
 0=Super+space

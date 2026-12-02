@@ -158,6 +158,9 @@ automatically.
 this repository. Rime is the primary input method and `Super+Space` toggles
 Chinese/English. `ShareInputState=All` makes every window share one activation
 state, so switching windows no longer restores a different IME state per window.
+The bare `Shift_L` alt trigger is disabled (`AltTriggerKeys=`) because a stray
+Shift tap otherwise activates the default input method; `Super+Space` still
+switches deliberately.
 The candidate window uses the `plasma` theme and the `Maple Mono NF CN` font
 (`ttf-maplemono-nf-cn-unhinted` from archlinuxcn; it falls back to the default
 font when missing). Rime's user dictionary and install data (~237M) are not
