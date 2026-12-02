@@ -143,7 +143,9 @@ kanshictl reload         # 修改 ~/.config/kanshi/config 后重新加载
 
 `~/.config/fcitx5` 下的 `config`、`profile` 和 `conf/*.conf` 随仓库部署：主输入法
 是 Rime，`Super+Space` 切换中/英；`ShareInputState=All` 让所有窗口共用同一套激活
-状态，切换窗口不会再各自变回上次的中/英。候选框使用 `plasma` 主题和
+状态，切换窗口不会再各自变回上次的中/英。裸 `Shift_L` alt trigger 已关闭
+（`AltTriggerKeys=`），避免单按 Shift 意外切到默认输入法；`Super+Space` 仍正常切换。
+候选框使用 `plasma` 主题和
 `Maple Mono NF CN` 字体（来自 archlinuxcn 的 `ttf-maplemono-nf-cn-unhinted`，
 未安装时会回退到系统默认字体）。Rime 的用户词库和安装数据（约 237M）不在仓库内，
 保存在 `~/.local/share/fcitx5`。
