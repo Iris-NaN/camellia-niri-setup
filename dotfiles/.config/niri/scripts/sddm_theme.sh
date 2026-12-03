@@ -87,7 +87,7 @@ settings = [
     ("LoginScreen", "background", f'"{background_file}"'),
     ("LoginScreen", "use-background-color", "false"),
     ("LoginScreen", "background-color", f'"{background}"'),
-    ("LoginScreen", "blur", "64"),
+    ("LoginScreen", "blur", "0"),
     ("LoginScreen", "brightness", "-0.45"),
     ("LoginScreen.LoginArea.PasswordInput", "border-color", f'"{primary}"'),
     ("LoginScreen.LoginArea.LoginButton", "border-color", f'"{primary}"'),
