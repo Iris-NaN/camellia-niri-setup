@@ -64,6 +64,8 @@ run cp -a "$root_dir/system/systemd-user/." "$HOME/.config/systemd/user/"
 # Recreate dynamic-color links for the target user's home directory.
 run ln -sfn "$HOME/.cache/wal/colors-rofi-dark.rasi" "$HOME/.config/rofi/themes/rofi-colors.rasi"
 run ln -sfn "$HOME/.cache/wal/colors-kitty.conf" "$HOME/.config/kitty/colors-kitty.conf"
+run mkdir -p "$HOME/.local/bin"
+run ln -sfn "$HOME/.config/niri/scripts/plymouth-preview.sh" "$HOME/.local/bin/plymouth-preview"
 
 # DMS keeps its theme in a JSON file; the placeholder keeps it portable.
 if [[ -f "$HOME/.config/dms/settings.json" ]]; then
