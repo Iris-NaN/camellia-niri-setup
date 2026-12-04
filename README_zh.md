@@ -187,8 +187,6 @@ Niri 就会自动重新点亮显示器。
 主题目录需要在部署时属于当前用户，`deploy-system-config.sh` 会在复制后 chown。
 SilentSDDM 可以在当前会话里用 Qt6 greeter 预览：
 `QT_QPA_PLATFORM=xcb sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/SilentSDDM`。
-Plymouth 开机动画不能用窗口预览，可在 TTY 运行 `plymouth-preview [主题] [秒数]`
-（脚本未启用 Plymouth 时也能临时预览，结束后恢复原主题）。
 
 应用主题由 **DMS** 负责，而不是 pywal 直接写 GTK/Qt：
 

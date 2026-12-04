@@ -210,8 +210,6 @@ the greeter's "Press any key" screen. The installed theme has to be owned by the
 target user; `deploy-system-config.sh` chowns it after copying.
 Preview SilentSDDM in the current session with the Qt6 greeter:
 `QT_QPA_PLATFORM=xcb sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/SilentSDDM`.
-Plymouth has no windowed preview; run `plymouth-preview [theme] [seconds]` from a TTY
-(it temporarily starts Plymouth and restores the previous theme afterwards).
 
 Application themes are owned by **DMS**, not written directly by Pywal:
 
