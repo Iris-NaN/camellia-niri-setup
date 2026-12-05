@@ -75,3 +75,6 @@ if desired != kde_text:
     kdeglobals_path.write_text(desired, encoding="utf-8")
 PY
 fi
+
+# Feed the same palette to the DeepSeek Harness desktop shell via Omarchy.
+python3 "$HOME/.config/niri/scripts/dms-omarchy-palette.py" >/dev/null 2>&1 || true

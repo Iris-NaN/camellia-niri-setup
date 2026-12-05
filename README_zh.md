@@ -204,6 +204,10 @@ SilentSDDM 可以在当前会话里用 Qt6 greeter 预览：
 - GTK3 走 adw-gtk3：安装 `adw-gtk-theme`，点一次 **Apply GTK colors** 让 DMS 复制并
   补丁主题；`dms-gtk-adw.path` 会在 DMS 主题变化后自动重新补丁这些副本。GTK4 通过
   `gtk-4.0/gtk.css` 里的 `dank-colors.css` import 取色。
+- DeepSeek Harness Desktop 通过 Omarchy 调色板桥跟随 DMS：
+  `dms-qt-scheme.sh` 写入 `~/.local/state/omarchy/current/theme/colors.toml`，
+  DSH 的 Appearance 偏好设为 `system`。首次配置后重启一次 DSH，让 Electron
+  主进程开始监听这个调色板。
 
 `pywal.sh` 会导出 `DMS_APP_THEMES=1`，跳过 pywal 自己的 GTK/Qt/Kvantum 写入。因此
 换壁纸时链路是 `壁纸 → pywal → DMS 自定义主题 → DMS 应用模板`；以后在 DMS 里直接

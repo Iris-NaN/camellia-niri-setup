@@ -234,6 +234,10 @@ Application themes are owned by **DMS**, not written directly by Pywal:
   once so DMS copies and patches the theme; `dms-gtk-adw.path` re-patches those
   copies whenever the DMS theme changes. GTK4 reads the `dank-colors.css`
   import in `gtk-4.0/gtk.css`.
+- DeepSeek Harness Desktop follows DMS through Omarchy's palette bridge:
+  `dms-qt-scheme.sh` writes `~/.local/state/omarchy/current/theme/colors.toml`,
+  and DSH's Appearance preference is `system`. Restart DSH once after the first
+  setup so its Electron host starts watching the palette.
 
 `pywal.sh` exports `DMS_APP_THEMES=1`, which skips Pywal's own GTK/Qt/Kvantum
 writers. The chain is `wallpaper → Pywal → DMS custom theme → DMS app
