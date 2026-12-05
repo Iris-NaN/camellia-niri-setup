@@ -156,8 +156,15 @@ automatically.
 
 `config`, `profile` and `conf/*.conf` under `~/.config/fcitx5` are deployed with
 this repository. Rime is the primary input method and `Super+Space` toggles
-Chinese/English. `ShareInputState=All` makes every window share one activation
-state, so switching windows no longer restores a different IME state per window.
+Chinese/English. `ShareInputState=All` and
+`resetStateWhenFocusIn=No` keep one activation/IM state across windows. On
+Wayland, do **not** force `GTK_IM_MODULE=fcitx` or `QT_IM_MODULE=fcitx`:
+those modules create a separate fcitx input context per application, so Ark,
+Kasts and Firefox can each keep a different current IM. Both variables are
+therefore removed from the niri environment and `/etc/environment`; GTK/Qt use
+text-input-v3, while `XMODIFIERS=@im=fcitx` still covers XWayland. Log out and
+back in once after changing this, because running applications keep their old
+environment.
 The bare `Shift_L` alt trigger is disabled (`AltTriggerKeys=`) because a stray
 Shift tap otherwise activates the default input method; `Super+Space` still
 switches deliberately.

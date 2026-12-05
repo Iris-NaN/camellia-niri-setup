@@ -142,9 +142,16 @@ kanshictl reload         # 修改 ~/.config/kanshi/config 后重新加载
 ## 输入法
 
 `~/.config/fcitx5` 下的 `config`、`profile` 和 `conf/*.conf` 随仓库部署：主输入法
-是 Rime，`Super+Space` 切换中/英；`ShareInputState=All` 让所有窗口共用同一套激活
-状态，切换窗口不会再各自变回上次的中/英。裸 `Shift_L` alt trigger 已关闭
-（`AltTriggerKeys=`），避免单按 Shift 意外切到默认输入法；`Super+Space` 仍正常切换。
+是 Rime，`Super+Space` 切换中/英；`ShareInputState=All` 配合
+`resetStateWhenFocusIn=No` 让所有窗口共用同一套激活/输入法状态。
+
+Wayland 下**不要**强制 `GTK_IM_MODULE=fcitx` 或 `QT_IM_MODULE=fcitx`：
+这两个模块会让每个应用各有一个 fcitx 输入上下文，导致 Ark、Kasts、Firefox
+各自保留不同的当前输入法。现在这两个变量已从 niri 环境和 `/etc/environment`
+移除，GTK/Qt 走 text-input-v3；XWayland 仍由 `XMODIFIERS=@im=fcitx` 覆盖。
+修改后必须注销并重新登录一次，已运行程序仍保留旧环境。
+裸 `Shift_L` alt trigger 已关闭（`AltTriggerKeys=`），避免单按 Shift 意外切到
+默认输入法；`Super+Space` 仍正常切换。
 候选框使用 `plasma` 主题和
 `Maple Mono NF CN` 字体（来自 archlinuxcn 的 `ttf-maplemono-nf-cn-unhinted`，
 未安装时会回退到系统默认字体）。Rime 的用户词库和安装数据（约 237M）不在仓库内，

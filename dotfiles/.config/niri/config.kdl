@@ -14,6 +14,7 @@ blur {
     saturation 1.15
 }
 
+
 //---------------------- input ----------------------\\
 input {
     keyboard {
@@ -28,10 +29,15 @@ input {
     focus-follows-mouse
 }
 
-// Outputs are managed by Kanshi (see dotfiles/.config/kanshi/config). Keeping a
-// single source of truth avoids fighting with the file DMS regenerates.
-// On a fresh machine the portable fallback profile enables every connected
-// output with Niri's automatic layout.
+
+//---------------------- monitor ----------------------\\
+// 显示器布局只由 kanshi 管（~/.config/kanshi/config 的 docked / mobile profile），
+// 这里不再写 mode/position，避免和 kanshi、DMS 生成的 dms/outputs.kdl 打架。
+// 只保留内屏背后那层底色。
+output "eDP-1" {
+    backdrop-color "#001100"
+}
+
 
 //---------------------- decoration ----------------------\\
 layout {
@@ -67,12 +73,15 @@ layout {
     background-color "transparent"
 }
 
+
 //---------------------- startup ----------------------\\
-spawn-at-startup "kanshi"
+spawn-at-startup "/usr/bin/kanshi"
 spawn-at-startup "fcitx5" "-d"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/startup.sh"
 spawn-sh-at-startup "sh ~/.config/niri/scripts/polkit.sh"
+spawn-at-startup "kdeconnectd"
+
 
 //---------------------- layer rules ----------------------\\
 // DMS 每个面板都会铺一层全屏 "…:background" 表面并请求模糊。niri 默认走 xray
@@ -138,6 +147,7 @@ animations {
         }
 }
 
+
 //---------------------- window rules ----------------------\\
 // Disable floating windows globally, except WPS
 window-rule {
@@ -156,6 +166,14 @@ window-rule {
     open-floating true
 }
 
+// BongoCat 桌宠：只让它浮动，尺寸交给程序自己决定
+// （之前写死 fixed 宽高，会和程序自己的尺寸请求打架，导致窗口来回抖）
+window-rule {
+    match app-id=r#"^BongoCat$"#
+    open-floating true
+    default-floating-position x=1400 y=560 relative-to="bottom-right"
+}
+
 window-rule {
     match app-id="^kitty$"
     background-effect {
@@ -171,13 +189,14 @@ window-rule {
     }
 }
 
+
 // Keep newly opened floating windows away from niri's centered default.
 window-rule {
     default-floating-position x=40 y=40 relative-to="top-left"
 }
 
 window-rule {
-    match app-id=r#"^firefox"#
+    match app-id=r#"^firefox-developer-edition$"#
     default-column-width { proportion 1.0; }
 }
 
@@ -200,6 +219,17 @@ window-rule {
     }
 }
 
+// Ghostty 毛玻璃：ghostty 1.3.1 的 background-opacity 在 Linux GTK 上是
+// 假透明(只改内部渲染色, bug 3449)，需由 niri 在合成器层提供真透明 + 模糊
+// (与 firefox/IDE 规则同款; 0.92 下文字仅轻微半透明, 几乎无感)
+window-rule {
+    match app-id="com.mitchellh.ghostty"
+    opacity 0.92
+    background-effect {
+        blur true
+    }
+}
+
 window-rule {
     match app-id="kitty" title="browser"
     match app-id="kitty" title="monitor"
@@ -209,6 +239,7 @@ window-rule {
         on
     }
 }
+
 
 window-rule {
     match title="LimbusCompany"
@@ -298,18 +329,23 @@ window-rule {
     }
 }
 
+// BongoCat 是透明窗口，全局阴影会在它四周画出一圈方框，单独关掉
+window-rule {
+    match app-id=r#"^BongoCat$"#
+    shadow {
+        off
+    }
+}
+
+
 //---------------------- keybinds ----------------------\\
 include "conf.d/binds.kdl"
 
-// DMS 生成的片段。colors.kdl 只含颜色，让焦点环/边框跟随 DMS 主题。
-// outputs.kdl 也不 include：显示器布局归 kanshi 管，DMS 那份会把位置拉回它自己
-// 检测到的排法，接外接屏后会打架。
+// DMS 自动生成的片段；layout/input/alttab/outputs 故意不 include：
+// layout/input 会覆盖现有设置，outputs 会把显示器位置拉回 DMS 自己的布局。
+// colors.kdl 只含颜色，让焦点环/边框跟随 DMS 主题。
 include "dms/windowrules.kdl"
 include "dms/wpblur.kdl"
-include "dms/cursor.kdl"
-include "dms/layout.kdl"
-include "dms/colors.kdl"
-include "dms/binds.kdl"
 
 //---------------------- misc configuration ----------------------\\
 screenshot-path "~/Pictures/Screenshots/screenshot_niri_%Y-%m-%d %H-%M-%S.png"
@@ -334,8 +370,13 @@ environment {
     XDG_CURRENT_DESKTOP "niri"
     XDG_SESSION_TYPE "wayland"
     INPUT_METHOD "fcitx"
-    GTK_IM_MODULE "fcitx"
-    QT_IM_MODULE "fcitx"
+    // Do not force GTK_IM_MODULE/QT_IM_MODULE on Wayland: those create a
+    // separate fcitx input context per app. Let apps use text-input-v3 so the
+    // active input method is shared globally; XMODIFIERS still covers XWayland.
     SDL_IM_MODULE "fcitx"
     XMODIFIERS "@im=fcitx"
 }
+include "dms/cursor.kdl"
+include "dms/layout.kdl"
+include "dms/colors.kdl"
+include "dms/binds.kdl"
