@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# DMS owns GTK/Qt app theming; pywal only updates its own targets.
+export DMS_APP_THEMES=1
+
 set -u
 
 palette="$HOME/.cache/wal/colors.sh"
