@@ -25,6 +25,7 @@ qt6-virtualkeyboard
 nwg-look
 qt5ct
 qt6ct
+breeze
 kvantum
 papirus-icon-theme
 imagemagick

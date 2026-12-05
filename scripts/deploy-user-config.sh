@@ -65,6 +65,11 @@ run cp -a "$root_dir/system/systemd-user/." "$HOME/.config/systemd/user/"
 run ln -sfn "$HOME/.cache/wal/colors-rofi-dark.rasi" "$HOME/.config/rofi/themes/rofi-colors.rasi"
 run ln -sfn "$HOME/.cache/wal/colors-kitty.conf" "$HOME/.config/kitty/colors-kitty.conf"
 
+# Breeze is the Qt/KDE widget style; colours still come from the DMS palette.
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    run kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+fi
+
 # DMS keeps its theme in a JSON file; the placeholder keeps it portable.
 if [[ -f "$HOME/.config/dms/settings.json" ]]; then
     run sed -i "s|@HOME@|$HOME|g" "$HOME/.config/dms/settings.json"
