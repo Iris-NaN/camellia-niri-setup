@@ -223,7 +223,8 @@ Application themes are owned by **DMS**, not written directly by Pywal:
 - the **Apply GTK colors / Apply Qt colors** buttons work: they point the
   applications at those files, while Matugen generates the contents.
 - Qt6 needs the official `qt6ct` package (`qt6ct-kde` 0.11-8 does not apply
-  palettes with Qt 6.12);
+  palettes with Qt 6.12); Qt5/Qt6 both use the palette-only Breeze style
+  (`breeze` + `breeze5`) so colours still come from the DMS scheme;
 - `dms-qt-scheme.path` watches `DankMatugen.colors` and prepends the
   `[ColorScheme]` block from the qt5ct palette. qt5ct/qt6ct need that block to
   apply the palette, while KDE applications read the inline `[Colors:*]`

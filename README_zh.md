@@ -197,6 +197,7 @@ SilentSDDM 可以在当前会话里用 Qt6 greeter 预览：
 - 设置里的 **Apply GTK colors / Apply Qt colors** 现在可以正常使用——它们只负责把
   应用指到这些文件，文件本身由 Matugen 模板生成。
 - Qt6 需要官方 `qt6ct` 包（`qt6ct-kde` 0.11-8 在 Qt 6.12 下无法应用调色板）；
+  Qt5/Qt6 都使用只提供造型的 Breeze 风格（`breeze` + `breeze5`），颜色仍来自 DMS scheme；
 - `dms-qt-scheme.path` 监听 DMS 的 `DankMatugen.colors`，把 qt5ct 的 `[ColorScheme]`
   段补进去；KDE 应用还会读 `kdeglobals` 里的内联 `[Colors:*]`，同一脚本会把这些
   段也从 DMS scheme 刷新，所以 Ark、KDE Connect、Kasts 都能跟随主题。

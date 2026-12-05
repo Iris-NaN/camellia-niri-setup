@@ -26,6 +26,7 @@ nwg-look
 qt5ct
 qt6ct
 breeze
+breeze5
 kvantum
 papirus-icon-theme
 imagemagick
