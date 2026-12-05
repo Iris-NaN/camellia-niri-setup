@@ -143,7 +143,7 @@ animations {
         }
 
         overview-open-close {
-            off
+            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
         }
 }
 
