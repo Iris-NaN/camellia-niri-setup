@@ -25,8 +25,53 @@ body=$(awk '
 
 desired="$block"$'\n'"$body"
 current=$(cat "$colors")
-[[ $desired == "$current" ]] && exit 0
+if [[ $desired != "$current" ]]; then
+    tmp=$(mktemp "${colors}.XXXXXX")
+    printf '%s\n' "$desired" >"$tmp"
+    mv -f "$tmp" "$colors"
+fi
 
-tmp=$(mktemp "${colors}.XXXXXX")
-printf '%s\n' "$desired" >"$tmp"
-mv -f "$tmp" "$colors"
+# KDE apps read the inline [Colors:*] sections in kdeglobals instead of
+# following the named scheme file. Refresh them from the DMS scheme so Ark,
+# KDE Connect and other KDE/Qt apps see the current wallpaper colours.
+kdeglobals="$HOME/.config/kdeglobals"
+if [[ -f $kdeglobals ]]; then
+    python3 - "$colors" "$kdeglobals" <<'PY'
+import pathlib
+import re
+import sys
+
+scheme_path, kdeglobals_path = map(pathlib.Path, sys.argv[1:3])
+scheme_text = scheme_path.read_text(encoding="utf-8")
+kde_text = kdeglobals_path.read_text(encoding="utf-8")
+
+
+def wanted(name):
+    return name.startswith("Colors:") or name.startswith("ColorEffects:") or name == "WM"
+
+
+def sections(text):
+    found = []
+    for part in re.split(r"(?m)^(?=\[)", text):
+        match = re.match(r"\[([^]]+)\]", part)
+        if match and wanted(match.group(1)):
+            found.append(part.rstrip("\n") + "\n")
+    return found
+
+
+colors = sections(scheme_text)
+if not colors:
+    sys.exit(0)
+
+kept = []
+for part in re.split(r"(?m)^(?=\[)", kde_text):
+    match = re.match(r"\[([^]]+)\]", part)
+    if match and wanted(match.group(1)):
+        continue
+    kept.append(part)
+
+desired = "".join(kept).rstrip("\n") + "\n\n" + "\n".join(colors)
+if desired != kde_text:
+    kdeglobals_path.write_text(desired, encoding="utf-8")
+PY
+fi
