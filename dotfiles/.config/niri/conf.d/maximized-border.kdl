@@ -1,0 +1,17 @@
+// Requires a niri build with the `is-maximized-to-edges` window-rule matcher.
+// Include this file AFTER all DMS includes; see docs/niri-maximized-border.md.
+layout {
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+}
+
+window-rule {
+    match is-maximized-to-edges=true
+    border {
+        width 2
+    }
+}
