@@ -28,6 +28,7 @@ binds {
     Mod+Q hotkey-overlay-title="关闭窗口" { close-window; }
     Mod+V hotkey-overlay-title="切换浮动窗口" { toggle-window-floating; }
     Mod+F hotkey-overlay-title="最大化当前列" { maximize-column; }
+    Mod+M hotkey-overlay-title="最大化到屏幕边缘" { maximize-window-to-edges; }
     Mod+Shift+F hotkey-overlay-title="窗口全屏" { fullscreen-window; }
     // Seamless focus: cross to the next monitor at a screen edge
     Mod+Left hotkey-overlay-title="焦点向左（可跨屏）" { focus-column-or-monitor-left; }
@@ -59,8 +60,7 @@ binds {
     Mod+Ctrl+Shift+Up hotkey-overlay-title="当前列移到上方屏幕" { move-column-to-monitor-up; }
     Mod+Ctrl+Shift+Down hotkey-overlay-title="当前列移到下方屏幕" { move-column-to-monitor-down; }
 
-    // Kanshi owns the output layout; this rewrites its docked profile so the
-    // choice survives hotplug instead of being reset on the next dock event.
+    // Monitor arrangement: quick toggle between external above and to the right.
     Mod+Shift+M hotkey-overlay-title="切换外接屏位置（上/右）" { spawn-sh "$HOME/.config/niri/scripts/monitor-layout.sh toggle"; }
 
     // Wallpapers: choose or quickly randomize
