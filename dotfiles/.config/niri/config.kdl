@@ -106,9 +106,11 @@ layer-rule {
 
 //---------------------- animations ----------------------\\
 animations {
+    slowdown 0.6
+
     workspace-switch {
             spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-        }
+    }
 
     window-open {
         spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
@@ -121,21 +123,27 @@ animations {
     horizontal-view-movement {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+
     window-movement {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+
     window-resize {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+
     config-notification-open-close {
         off
     }
+
     exit-confirmation-open-close {
         off
     }
+
     screenshot-ui-open {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+    
     overview-open-close {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
@@ -373,5 +381,6 @@ environment {
 }
 include "dms/cursor.kdl"
 include "dms/layout.kdl"
+include "conf.d/no-double-border.kdl"
 include "dms/colors.kdl"
 include "dms/binds.kdl"

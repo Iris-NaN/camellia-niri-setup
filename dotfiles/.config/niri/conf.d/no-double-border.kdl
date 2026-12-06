@@ -1,0 +1,7 @@
+// DMS writes both a window border and a focus ring at niriLayoutBorderSize.
+// Drawing both makes a double rounded outline; keep the focus ring only.
+layout {
+    border {
+        off
+    }
+}
