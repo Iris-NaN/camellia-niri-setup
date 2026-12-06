@@ -1,0 +1,11 @@
+// niri's ext-background-effect blur region is rounded to integer logical
+// pixels, so it cannot be perfectly smooth. A 2px window border covers the
+// remaining arc; the focus ring is disabled to avoid a second outline.
+layout {
+    focus-ring {
+        off
+    }
+    border {
+        width 2
+    }
+}

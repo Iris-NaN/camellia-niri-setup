@@ -381,6 +381,6 @@ environment {
 }
 include "dms/cursor.kdl"
 include "dms/layout.kdl"
-include "conf.d/no-double-border.kdl"
 include "dms/colors.kdl"
 include "dms/binds.kdl"
+include "conf.d/window-border.kdl"
