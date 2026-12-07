@@ -10,6 +10,8 @@ layout {
 
 window-rule {
     match is-maximized-to-edges=true
+    geometry-corner-radius 0
+    clip-to-geometry true
     border {
         on
         width 3
