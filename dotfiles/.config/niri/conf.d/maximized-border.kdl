@@ -14,6 +14,6 @@ window-rule {
     clip-to-geometry true
     border {
         on
-        width 3
+        width 5
     }
 }
