@@ -12,6 +12,6 @@ window-rule {
     match is-maximized-to-edges=true
     border {
         on
-        width 2
+        width 3
     }
 }
